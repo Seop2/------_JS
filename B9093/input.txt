@@ -1,0 +1,6 @@
+5
+I am happy today
+We want to win the first prize
+hello world
+welcome to javascript world
+let`s go Study!
