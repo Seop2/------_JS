@@ -1,26 +1,20 @@
-//문자열 반복
 const fs = require("fs");
 const filePath = process.platform === "linux" ? "/dev/stdin" : "./input.txt";
 let input = fs.readFileSync(filePath).toString().trim().split("\n");
-
-//테스트 케이스 갯수 : T
-//반복횟수 R , 문자열 S
 const T = Number(input[0]);
-const testCaseArray = [];
-for (let i = 0; i < T; i++) {
-  const [R, S] = input[i + 1].split(" ");
-  testCaseArray.push([Number(R), S]);
-}
+const testCaseArr = input.slice(1).map((line) => line.split(" "));
 
-solution(T, testCaseArray);
+function solution(arr) {
+  let result = "";
+  for (let i = 0; i < arr.length; i++) {
+    const [countStr, str] = arr[i];
+    const count = Number(countStr);
 
-function solution(T, testCaseArray) {
-  for (let i = 0; i < T; i++) {
-    const [R, S] = testCaseArray[i];
-    let result = "";
-    for (const ch of S) {
-      result += ch.repeat(R); //문자열 반복
+    for (let char of str) {
+      result += char.repeat(count);
     }
-    console.log(result);
+    result += "\n";
   }
+  console.log(result.trim());
 }
+solution(testCaseArr);

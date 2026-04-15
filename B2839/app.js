@@ -1,24 +1,23 @@
 const fs = require("fs");
 const filePath = process.platform === "linux" ? "/dev/stdin" : "./input.txt";
-let input = fs.readFileSync(filePath).toString().trim();
-const n = Number(input);
+let input = fs.readFileSync(filePath).toString().trim().split("\n");
 
-function solution(n) {
-  //3x + 5y = n
-  //return -1
-  //x + y 의 최소값 -> x + y의 값을 배열로 저장해서 min 메서드 사용
-  let answer = Infinity;
+const number = Number(input[0]);
 
-  for (let i = 0; i < n; i++) {
-    for (let j = 0; j < n; j++) {
-      const rs = i * 3 + j * 5;
-      if (rs === n) {
-        answer = Math.min(answer, i + j);
-      }
+function solution(num) {
+  let cnt = 0; //봉지의 갯수
+  let flag = false; //나누어 떨어지는 지 여부
+  while (num >= 0) {
+    if (num === 0 || num % 5 === 0) {
+      cnt += Math.floor(num / 5);
+      console.log(cnt);
+      flag = true;
+      break;
     }
+    num -= 3;
+    cnt += 1;
   }
-
-  console.log(answer === Infinity ? -1 : answer);
+  if (!flag) console.log(-1);
 }
 
-solution(n);
+solution(number);
